@@ -41,7 +41,7 @@ This week, you will begin by generating a map using SLAM and implementing an A* 
 #### Part A: Mapping (Hardware) (1 hr) (Partnered)
 * `task_4`- Generating map data
 
-**NOTE**: The robots used in this class has a namespace of `/robot`, so when you are launching a file, remember to include the namespace argument, e.g.:
+**NOTE**: The robots used in this class has a namespace of `/robot`, so when you are launching a file, remember to **include the namespace** argument, e.g.:
 
 ```bash
 ros2 launch task_4 gen_sync_map_launch.py namespace:=/robot
@@ -49,7 +49,7 @@ ros2 launch task_4 gen_sync_map_launch.py namespace:=/robot
 
 Use [this](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/generate_map.html) guide as a reference and complete the following:
 1. Create a ROS 2 `ament_python` package called `task_4`, with two sub-folders: `maps` and `launch`.
- 
+
 2. Write a launch file called `gen_sync_map_launch.py` which performs the following from within this launch file:
     * Launches the `slam.launch.py` file (which belongs to the `turtlebot4_navigation` pkg) to start SLAM.
     * Launches the `view_robot.launch.py` file (which belongs to the `turtlebot4_viz` pkg) to view the map in Rviz2.
@@ -60,6 +60,8 @@ Use [this](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/generate
     ```bash
     ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:=/robot/cmd_vel
     ```
+    (tip: You can reduce the speed of the command!)
+
     - Also verify with these commands:
         * $`ros2 node list`
         * $`ros2 topic list`
@@ -70,7 +72,8 @@ Use [this](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/generate
     ```
     ros2 run nav2_map_server map_saver_cli -f </path/to/workspace/classroom_map> -t /robot/map --ros-args -p map_subscribe_transient_local:=true -r __ns:=/robot -p save_map_timeout:=10.0 
     ```
-
+    
+6. Take a look at the created files. Copy the map files (.yaml & .pgm) to `task_4/maps/`
 
 #### Part B: Mapping (Software) (10 min) (Individual)
 
@@ -81,8 +84,8 @@ Now we will map in simulation.
    * Launch the `mapper.launch.py` file (which belongs to the`turtlebot3_gazebo` pkg in `~/ros2/sim_ws`). 
    * Run the `teleop_twist_keyboard` node from `teleop_twist_keyboard` [pkg](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/driving.html)) to teleoperate the TurtleBot4.
 3. Once you're satisfied with clarity of the generated map, manually [save the map](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/generate_map.html#save-the-map) as `sync_classroom_map`, before killing `mapper.launch.py`. 
-4. Copy and paste the map files to `turtlebot3_gazebo/maps`
-
+<!-- 4. Copy and paste the map files to `turtlebot3_gazebo/maps` -->
+4. Copy the map files (.yaml & .pgm) to `task_4/maps/`
 
 #### Part C: Path Finding Algorithms (1 hr) (Individual)
 
@@ -91,6 +94,17 @@ For this part, you will use [Google Colab](https://colab.research.google.com/) t
 From the previous part, you should have 2 files per mapping, one containing an image of the map(`*.pgm`)and another one containing meta-data of the map(`*.yaml`). You will need these two files in order to implement your own A* algorithm. We have also provided these files in `Resources` you may use for this task instead.
 
 Take this opportunity to learn how the BFS, Dijkstra, and A* algorithms are implemented. 
+
+**Bonus Points**
+1. Autograder will assign a separate `sync_classroom_map` and a long path to test your `Astar` class, and bonus points will be given to those who are able to increase the performance of their A* algorithm computation speed. The path starts at the robot spawn and ends at the back of the room in the top right corner in RVIZ.
+
+   * 50-90 seconds = 5 points
+   * 20-50 seconds = 10 points
+   * 5 - 20 seconds = 15 points
+   * < 5 seconds = 20 points
+   * \> 90 seconds = 0 points
+
+2. There are various methods you can do to improve the A* performance, one way is to replace the queue handling with implementing the heapq library in python.
 
 ### Week 6: Navigation, Part I
 In this lab, you will perform navigation in simulation, in preparation for hardware implementation next week.
@@ -109,13 +123,14 @@ The primary focus of this task should be the logic of the path planning and path
 #### Tasks: Simulation (2 hr) (Individual)
 In this part of the lab, we will work with the robot in simulation. This allows you to test the functionality of your code before working with the robot in a field environment.
 
-1. Within the `task_4` package, create a Python node called `auto_navigator.py`. We have provided a skeleton code to help you get started. The `auto_navigator.py` node must do the following:
+Within the `task_4` package, create a Python node called `auto_navigator.py`. We have provided a skeleton code to help you get started in Resources [link](./Resources/auto_navigator.py). The `auto_navigator.py` node must do the following:
         
-    1. Implement the path planning and path following logic to move the TurtleBot4 from position A to B.
-    2. Maintain a record of the initial, goal, and current TB4 pose.
-    3. Perform the A* path planning logic and a path follower logic which moves the TB4 through the generated path.
-        
-        *The path follower logic must make sure the TB4 passes through the waypoints with an acceptable error threshold for the heading and speed vectors.*
+1. Implement the path planning and path following logic to move the TurtleBot4 from position A to B.
+2. Maintain a record of the initial, goal, and current TB4 pose.
+3. Perform the A* path planning logic and a path follower logic which moves the TB4 through the generated path.
+    
+    *The path follower logic must make sure the TB4 passes through the waypoints with an acceptable error threshold for the heading and speed vectors.*
+
 
 **Do not use preexisting packages like Nav2 to implement this node.**
 
@@ -123,23 +138,22 @@ Please give this node the alias `auto_navigator` in your `setup.py` file to star
 
 Compared to other nodes, `auto_navigator.py` is predicted to have a relatively high number of lines of code. We recommend breaking your logic into subfunctions and following good coding styles.
 
-**Bonus Points**
-1. We will give you a long path to test your robot, we will assign bonus points to those who are able to increase the performance of your A* algorithm computation speed. This is measured for calculating the path from the robot spawn to the back of the room in the top right corner in RVIZ.
+> **Testing your code (Assignment check off points)**
+> 1. Follow the instructions [here](https://github.com/Purdue-ME597/sim_ws) to use the simulation environment. Note the specific launch instructions in the `src/turtlebot3_gazebo` subdirectory.
+> 2. Launch the `navigator.launch.py` file (which belongs to `turtlebot3_gazebo` pkg), with the `map` argument as `/path/to/sync_classroom_map.yaml`. 
+> 3. Test the `auto_navigator.py` by picking a [target pose in RVIz](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/navigation.html). Ensure it generates a path to the goal and navigates towards it.
+> 4. Record a video showing your autonomous navigation going to a desired position.
+> 5. Record the `/scan` and `/cmd_vel` topics using rosbag (see Deliverables section at end of document).
 
-2. There are various methods you can do to improve the A* performance, one way is to replace the queue handling with implementing the heapq library in python.
-   * 50-90 seconds = 5 points
-   * 20-50 seconds = 10 points
-   * 5 - 20 seconds = 15 points
-   * < 5 seconds = 20 points
-   * \> 90 seconds = 0 points
+>**Tips**:
+>
+>There are two ways to read the map into your auto_navigator:
+>
+>1. open your files directly with `open('path/to/file', 'r')`. From the python package `ament_index_python.packages`, import and use `get_package_share_directory`.
+>2. Subscribe to the `/map` topic, which is published with the simulation when launching `navigator.launch.py`.
 
-After completing this node, 
-**Testing your code (Assignment check off points)**
-1. Follow the instructions [here](https://github.com/Purdue-ME597/sim_ws) to use the simulation environment. Note the specific launch instructions in the `src/turtlebot3_gazebo` subdirectory.
-2. Launch the `navigator.launch.py` file (which belongs to `turtlebot3_gazebo` pkg). 
-3. Test the `auto_navigator.py` by picking a [target pose in RVIz](https://turtlebot.github.io/turtlebot4-user-manual/tutorials/navigation.html). Ensure it generates a path to the goal and navigates towards it.
-4. Record a video showing your autonomous navigation going to a desired position.
-5. Record the `/scan` and `/cmd_vel` topics using rosbag (see Deliverables section at end of document).
+
+
 
 ### Weeks 7/8: Navigation, Part II
 
