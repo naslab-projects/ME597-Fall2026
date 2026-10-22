@@ -74,6 +74,8 @@ Recall from your Lab 2 reading on [TurtleBot 4 Networking](https://turtlebot.git
    done (d)
    ```
 
+   the script is also available in Resources.
+
 4. Source your updated configuration:
 
    ```bash
