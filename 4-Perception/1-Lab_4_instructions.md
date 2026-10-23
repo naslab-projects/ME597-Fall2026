@@ -49,7 +49,7 @@ Task_6:
 2. Write a simple publisher Python node, within this pkg, called `image_publisher.py`.
 3. The `image_publisher.py` node must perform the following:
     * Load a [recorded video](https://github.com/naslab-projects/ME597-Fall2025/blob/main/4-Perception/Resources/lab4_video.avi) file provided by your TAs, titled 'lab4_video.avi'. Use avi video format.
-    * Copy lab4_video.avi to your `src/task_5/Resources` folder
+    * Copy lab4_video.avi to your `src/task_5/resource` folder
     * Publish the raw color image without any processing, using `Image` msg type via the `/video_data` topic.
 4. In your setup.py, give your node the alias `image_publisher`.
 
