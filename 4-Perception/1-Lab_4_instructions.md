@@ -102,7 +102,7 @@ This week you will control your robot in simulation to follow a red ball.
 
 Hint: You should be able to reuse much of your work in Part B for the object detection component of this task.
 
-Note: This part of the lab will be manually graded, so you must submit a video demonstrating the robot in action, in case there are any issues with running your code.
+Note: This part of the lab will be manually graded, so you must submit a video demonstrating the robot in action, in case there are any issues with running your code. Make sure to move the ball in frame, and move the ball towards the robot, away from the robot, and to the left and right, to demonstrate the behavior of the robot after each change.
 
 #### Part D (Extra Credit)
 1. Implement more sophisticated logic for better tracking or searching performance. Better performance will earn up to 20 points extra credit.
@@ -113,11 +113,15 @@ Note: This part of the lab will be manually graded, so you must submit a video d
 If you have completed all the tasks until here, you have done an amazing job! Pat yourself on the back because you have what it takes to become a robotics engineer.
 
 ### Deliverables
-Video of Track Red Ball
-* Demonstrate all 4 behavior requirements.
-* Include 'extra_credit.txt' in zip file.
+
 Video of Bounding Box Behavior in Task 5
 * Screen record or high quality cell phone video of the video playing with bounding box overlayed.
+
+Video of Track Red Ball in Task 6
+* Demonstrate all 4 behavior requirements.
+* Move the ball in frame, towards the robot, away from the robot, and to the left and right.
+* Include 'extra_credit.txt' in zip file.
+
 
 Source code
 * Two ROS 2 packages:
@@ -151,11 +155,28 @@ Where XX must be replaced with your roll-number.
 
 ### Rubric
 Deviating from the names provided in the lab sheet will result in penalties.
+
 * 5  pts: Correct node aliases.
-* 20 pts: Week 9, Part A, `task_5` pkg
-* 35 pts: Week 9, Part B, `task_5` pkg
+* 10 pts: Week 9, Part A, `task_5` pkg
+    - 10 pts: `/video_data` published
+* 45 pts: Week 9, Part B, `task_5` pkg
+    - 5 pts: `/bbox` published
+    - 16 pts: consistent tracking during scene 1 (triangle only)
+    - 8 pts: consistent tracking during scene 2 (triangle w/ objects)
+    - 8 pts: consistent tracking during scene 3 (complex surrounding)
+    - 3 pts: does not pick up other objects when triangle is out of frame during scene 1
+    - 3 pts: does not pick up other objects when triangle is out of frame during scene 2
+    - 3 pts: does not pick up other objects when triangle is out of frame during scene 3
 * 40 pts: Week 10, Part C, `task_6` pkg
+    - 10 pts: video submitted corresponding to `task_6`
+    - 5 pts: ball moved into frame or found using search algorithm
+    - 5 pts: ball moved front/back/left/right 
+    - 10 pts: ball in center of frame after tracking
+    - 10 pts: maintains consistent distance to ball
 * +20 pts: Week 10, Part D, `task_6` pkg - Extra Credit
+    - 10 pts: controller enhancement
+    - 10 pts: search enhancement 
+
 
 
 
