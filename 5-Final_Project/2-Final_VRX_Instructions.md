@@ -53,6 +53,8 @@ Points will be based on the scoring described in the [VRX task descriptions docu
 ### Presentation
 Finally, you will give a 5-7 slide presentation. This must contain a concise explanation of the algorithms employed to solve each of the tasks. In case you have not completed some of the tasks that you selected to reach 90 points, the slides should explain what you tried, and your explanations for why a particular task is not working. You have a maximum of 10 minutes for the presentation.
 
+Additonally, there will be 5 minutes of Q&A. Technical questions will be asked based on what you have achieved and demonstrated. If you finished some tasks or functions but failed to answer the related technical questions, you will receive zero for the final project.
+
 ### Rubric
 * 30 pts: Task 1
 * 20 pts: Task 2
